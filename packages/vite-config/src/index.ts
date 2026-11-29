@@ -131,6 +131,7 @@ export const tanstackViteConfig = (options: Options): UserConfig => {
             include: options.srcDir,
             exclude: options.exclude,
             tsconfigPath: options.tsconfigPath,
+            pathsToAliases: false,
             compilerOptions: {
               module: 99, // ESNext
               declarationMap: false,

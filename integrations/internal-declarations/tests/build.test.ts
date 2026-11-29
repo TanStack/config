@@ -65,6 +65,7 @@ describe('check internal declarations build output', () => {
       'extra.d.ts',
       'index.d.ts',
       'nested/paths.d.ts',
+      'self.d.ts',
     ])
     expect(internal['index.d.ts']).toContain('_pending: Map<string, Match>;')
     expect(internal['index.d.ts']).toContain('_strictParams')
@@ -80,6 +81,16 @@ describe('check internal declarations build output', () => {
           /@internal|_pending|_strictParams|createMatch|extraInternal/,
         )
       }
+    }
+  })
+
+  it('should keep tsconfig path specifiers in every declaration set', () => {
+    for (const dir of ['esm', 'cjs', 'internal']) {
+      const declarations = readDeclarations(`${distDir}/${dir}`)
+      const file = dir === 'cjs' ? 'self.d.cts' : 'self.d.ts'
+      expect(declarations[file], dir).toContain(
+        "from '@tanstack/integration-internal-declarations'",
+      )
     }
   })
 

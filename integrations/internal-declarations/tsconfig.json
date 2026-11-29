@@ -17,7 +17,12 @@
     "noUnusedParameters": true,
     "noEmit": true,
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+
+    /* Paths without a baseUrl */
+    "paths": {
+      "@tanstack/integration-internal-declarations": ["./src/index.ts"]
+    }
   },
   "include": ["src", "tests", "vite.config.ts"]
 }
