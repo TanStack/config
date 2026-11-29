@@ -1,0 +1,1 @@
+{"version":3,"file":"extra.cjs","names":[],"sources":["../../src/extra.ts"],"sourcesContent":["import type { Match } from './index'\n\nexport function matchId(match: Match): string {\n  return match.id\n}\n\n/** @internal */\nexport const extraInternal = 'extra'\n"],"mappings":";;AAEA,SAAgB,QAAQ,OAAsB;CAC5C,OAAO,MAAM;AACf;;AAGA,IAAa,gBAAgB"}

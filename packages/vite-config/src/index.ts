@@ -30,9 +30,19 @@ function ensureImportFileExtension({
   return content
 }
 
+function getInternalDeclarationsDir(options: Options, outDir: string) {
+  const internal = options.internalDeclarations
+  if (!internal) {
+    return undefined
+  }
+  const dir = (internal === true ? undefined : internal.dir) ?? 'internal'
+  return `${outDir}/${dir}`
+}
+
 export const tanstackViteConfig = (options: Options): UserConfig => {
   const outDir = options.outDir ?? 'dist'
   const cjs = options.cjs ?? true
+  const internalDeclarationsDir = getInternalDeclarationsDir(options, outDir)
 
   return defineConfig({
     resolve: {
@@ -107,6 +117,35 @@ export const tanstackViteConfig = (options: Options): UserConfig => {
               if (diagnostics.length > 0) {
                 console.error('Please fix the above type errors')
                 process.exit(1)
+              }
+            },
+          })
+        : undefined,
+      // Same as the ESM declarations, but without `stripInternal`, so that
+      // members tagged `@internal` stay in. Meant for workspace siblings that
+      // resolve it through a custom export condition.
+      internalDeclarationsDir
+        ? dts({
+            outDirs: internalDeclarationsDir,
+            entryRoot: options.srcDir,
+            include: options.srcDir,
+            exclude: options.exclude,
+            tsconfigPath: options.tsconfigPath,
+            compilerOptions: {
+              module: 99, // ESNext
+              declarationMap: false,
+              stripInternal: false,
+            },
+            beforeWriteFile: (filePath, content) => {
+              content =
+                options.beforeWriteDeclarationFile?.(filePath, content) ||
+                content
+              return {
+                filePath,
+                content: ensureImportFileExtension({
+                  content,
+                  extension: 'js',
+                }),
               }
             },
           })

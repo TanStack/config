@@ -15,6 +15,12 @@ export type Options = {
   externalDeps?: Array<string | RegExp>
   /** Dependencies to bundle. Will be passed to the except argument of `vite-plugin-externalize-deps` */
   bundledDeps?: Array<string | RegExp>
+  /**
+   * Also emit ESM declarations with `stripInternal: false` to `${outDir}/internal`,
+   * or to `${outDir}/${dir}`, for packages that resolve them through a custom
+   * export condition. Defaults to `false`.
+   */
+  internalDeclarations?: boolean | { dir?: string }
   /** Hook called prior to writing each declaration file; allows to transform the content */
   beforeWriteDeclarationFile?: (filePath: string, content: string) => string
 }
