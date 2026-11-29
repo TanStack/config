@@ -1,6 +1,6 @@
 {
   "name": "@tanstack/vite-config",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Shared Vite build config used by TanStack projects.",
   "author": "tannerlinsley",
   "license": "MIT",

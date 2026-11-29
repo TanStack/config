@@ -1,5 +1,11 @@
 # @tanstack/vite-config
 
+## 0.7.1
+
+### Patch Changes
+
+- [#440](https://github.com/TanStack/config/pull/440) [`15ece4d`](https://github.com/TanStack/config/commit/15ece4d3dbccf6a63d209af00e7dcd79b13e01d8) - Keep import specifiers as written in the declarations that `internalDeclarations` emits. They were still rewritten from tsconfig `paths` into relative paths, unlike the `dist/esm` and `dist/cjs` declarations.
+
 ## 0.7.0
 
 ### Minor Changes
