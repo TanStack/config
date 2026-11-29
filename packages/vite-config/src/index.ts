@@ -56,6 +56,10 @@ export const tanstackViteConfig = (options: Options): UserConfig => {
         include: options.srcDir,
         exclude: options.exclude,
         tsconfigPath: options.tsconfigPath,
+        // Keep the import specifiers as written. Rewriting tsconfig `paths`
+        // into relative paths points published declarations at unpublished
+        // source files.
+        pathsToAliases: false,
         compilerOptions: {
           module: 99, // ESNext
           declarationMap: false,
@@ -82,6 +86,7 @@ export const tanstackViteConfig = (options: Options): UserConfig => {
             include: options.srcDir,
             exclude: options.exclude,
             tsconfigPath: options.tsconfigPath,
+            pathsToAliases: false,
             compilerOptions: {
               module: 100, // CommonJS - Node16
               declarationMap: false,
