@@ -1,5 +1,15 @@
 # @tanstack/vite-config
 
+## 0.7.0
+
+### Minor Changes
+
+- [#437](https://github.com/TanStack/config/pull/437) [`9a19d3e`](https://github.com/TanStack/config/commit/9a19d3e3c16de4cc57de8b55e3f64ed5a638524c) - Add the `internalDeclarations` option. It writes one more set of ESM declarations with `stripInternal: false` to `dist/internal` (or `dist/<dir>`), so packages in the same workspace can read members tagged `@internal` through a custom export condition while the published `dist/esm` and `dist/cjs` declarations stay trimmed.
+
+### Patch Changes
+
+- [#438](https://github.com/TanStack/config/pull/438) [`5cf0deb`](https://github.com/TanStack/config/commit/5cf0debaa7486597ccb64901187c18e3919ef54e) - Keep import specifiers in emitted declarations as written. Since 0.6.0, tsconfig `paths` were rewritten into relative paths even without a `baseUrl`, which pointed published declarations at source files that are not published.
+
 ## 0.6.0
 
 ### Minor Changes
