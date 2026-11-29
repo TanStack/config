@@ -50,3 +50,11 @@ jobs:
         uses: $/.github/comment-on-release
         with:
           published-packages: ${{ steps.changesets.outputs.published-packages }}
+      - name: Release Actions
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -r .version .github/package.json)"
+          gh release view "$tag" > /dev/null 2>&1 ||
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Actions $tag" --notes "Pin the actions as @$GITHUB_SHA # $tag" --latest=false

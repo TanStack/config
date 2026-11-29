@@ -1,0 +1,6 @@
+{
+  "name": "@tanstack/config-actions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Version of the shared GitHub Actions in this directory."
+}

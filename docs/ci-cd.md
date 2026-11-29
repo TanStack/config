@@ -13,9 +13,7 @@ title: CI/CD
   - Runs tests for code merged into release branches
   - Runs `nx run-many`, which executes all tasks and ensures the outputs are present (necessary for publishing builds)
   - Uses [Changesets](https://github.com/changesets/changesets) to handle versioning and publishing
-- `release-actions.yml`:
-  - Runs when a commit on `main` changes one of the shared actions
-  - Creates a GitHub release that tags them with the next `vX.Y.Z` version
+  - Creates a `vX.Y.Z` release for the shared actions when their version changes
 
 ## Shared Actions
 
@@ -38,9 +36,9 @@ Do not put `# main` in the comment. zizmor checks that the ref in the comment st
 
 ### Releasing the Actions
 
-A push to `main` that changes one of the three directories creates the next release. Changes to Markdown files do not count. The commit message decides the version: a breaking change (`!` or `BREAKING CHANGE`) is a major, `feat` is a minor, and anything else is a patch.
+Changesets versions the actions as the private package `@tanstack/config-actions` in `.github/package.json`. When you change an action, add a changeset for that package. After the "Version Packages" pull request is merged, `release.yml` creates the `vX.Y.Z` release for the new version.
 
-To release by hand, run the "Release Actions" workflow on `main` and choose the bump.
+Changesets would tag the package as `@tanstack/config-actions@X.Y.Z`, and Renovate does not read that as a version. The workflow creates the plain `vX.Y.Z` tag for that reason.
 
 Release tags are immutable. Do not add a moving `v1` tag: a `# v1` comment would fail zizmor every time the tag moves.
 
