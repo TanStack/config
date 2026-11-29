@@ -9,7 +9,7 @@ const rootDir = resolve(__dirname, '..')
 const esmExtensions = ['.js', '.js.map', '.d.ts']
 const cjsExtensions = ['.cjs', '.cjs.map', '.d.cts']
 
-const files = ['index', 'utils']
+const files = ['index', 'utils', 'paths']
 
 describe('check Vanilla build output', () => {
   it('should output the same file structure', () => {
