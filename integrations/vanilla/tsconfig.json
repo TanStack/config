@@ -18,7 +18,12 @@
     "noUnusedParameters": true,
     "noEmit": true,
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+
+    /* Paths without a baseUrl */
+    "paths": {
+      "@tanstack/integration-vanilla": ["./src/index.ts"]
+    }
   },
   "include": ["src", "tests"]
 }
