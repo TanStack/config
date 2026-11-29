@@ -55,6 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v$(jq -r .version .github/package.json)"
+          # Changesets may have bumped the checked out file for the version PR.
+          tag="v$(git show "$GITHUB_SHA:.github/package.json" | jq -r .version)"
           gh release view "$tag" > /dev/null 2>&1 ||
             gh release create "$tag" --target "$GITHUB_SHA" --title "Actions $tag" --notes "Pin the actions as @$GITHUB_SHA # $tag" --latest=false
