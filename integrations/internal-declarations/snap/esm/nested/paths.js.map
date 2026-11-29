@@ -1,0 +1,1 @@
+{"version":3,"file":"paths.js","names":[],"sources":["../../../src/nested/paths.ts"],"sourcesContent":["export function joinPaths(...paths: Array<string>): string {\n  return paths.join('/').replace(/\\/{2,}/g, '/')\n}\n"],"mappings":";AAAA,SAAgB,UAAU,GAAG,OAA8B;CACzD,OAAO,MAAM,KAAK,GAAG,CAAC,CAAC,QAAQ,WAAW,GAAG;AAC/C"}

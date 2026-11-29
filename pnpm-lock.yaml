@@ -365,6 +365,37 @@ importers:
         specifier: 'catalog:'
         version: 6.0.2
 
+  integrations/internal-declarations:
+    devDependencies:
+      '@tanstack/vite-config':
+        specifier: workspace:*
+        version: link:../../packages/vite-config
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.5(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.0.5(@types/node@24.19.2)(jsdom@29.1.1)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  integrations/internal-declarations-consumer:
+    dependencies:
+      '@tanstack/integration-internal-declarations':
+        specifier: workspace:*
+        version: link:../internal-declarations
+    devDependencies:
+      '@tanstack/vite-config':
+        specifier: workspace:*
+        version: link:../../packages/vite-config
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.5(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.0.5(@types/node@24.19.2)(jsdom@29.1.1)(vite@8.3.5(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
+
   integrations/react:
     dependencies:
       '@tanstack/query-core':
