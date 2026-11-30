@@ -370,6 +370,9 @@ importers:
       '@tanstack/vite-config':
         specifier: workspace:*
         version: link:../../packages/vite-config
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.2
       vite:
         specifier: 'catalog:'
         version: 8.3.5(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)

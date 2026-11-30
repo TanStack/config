@@ -51,6 +51,7 @@
   },
   "devDependencies": {
     "@tanstack/vite-config": "workspace:*",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
   }
