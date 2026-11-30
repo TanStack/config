@@ -1,3 +1,3 @@
-export { headMode } from './Head.dev.js';
-export { joinPaths } from './nested/paths.js';
-export type LazyPaths = typeof import('./nested/paths.js');
+export { headMode } from './Head.dev.cjs';
+export { joinPaths } from './nested/paths.cjs';
+export type LazyPaths = typeof import('./nested/paths.cjs');

@@ -54,6 +54,19 @@ function ensureImportFileExtension({
     const extensionless = /^(?:\.\.?\/)+[^.]+$/.test(specifier)
     // Already points at a script, e.g. `./foo.js`
     const scriptExtension = /\.[cm]?[jt]sx?$/.test(specifier)
+
+    // In the CJS set, `./foo.js` for `foo.ts` becomes `./foo.cjs`, because
+    // its declaration is `foo.d.cts`. Only TypeScript sources count: a `.js`
+    // source, with `allowJs` or with a hand-written `.d.ts`, is kept as
+    // written.
+    if (extension === 'cjs' && sourceDir && specifier.endsWith('.js')) {
+      const base = specifier.slice(0, -'.js'.length)
+      const target = resolve(sourceDir, base)
+      if (isFile(`${target}.ts`) || isFile(`${target}.tsx`)) {
+        return `${base}.cjs`
+      }
+    }
+
     const target =
       sourceDir && !scriptExtension
         ? findSourceTarget(sourceDir, specifier)

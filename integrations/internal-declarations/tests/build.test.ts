@@ -111,14 +111,15 @@ describe('check internal declarations build output', () => {
     }
   })
 
-  it('should keep specifiers that already have an extension', () => {
+  it('should keep `.js` specifiers, as `.cjs` in the CJS set', () => {
     for (const dir of ['esm', 'cjs', 'internal']) {
+      const extension = dir === 'cjs' ? 'cjs' : 'js'
       const file = dir === 'cjs' ? 'extended.d.cts' : 'extended.d.ts'
       expect(readDeclarations(`${distDir}/${dir}`)[file], dir).toBe(
         [
-          "export { headMode } from './Head.dev.js';",
-          "export { joinPaths } from './nested/paths.js';",
-          "export type LazyPaths = typeof import('./nested/paths.js');",
+          `export { headMode } from './Head.dev.${extension}';`,
+          `export { joinPaths } from './nested/paths.${extension}';`,
+          `export type LazyPaths = typeof import('./nested/paths.${extension}');`,
           '',
         ].join('\n'),
       )
@@ -130,6 +131,9 @@ describe('check internal declarations build output', () => {
       `${distDir}/esm/specifiers.d.ts`,
       `${distDir}/cjs/specifiers.d.cts`,
       `${distDir}/internal/specifiers.d.ts`,
+      `${distDir}/esm/extended.d.ts`,
+      `${distDir}/cjs/extended.d.cts`,
+      `${distDir}/internal/extended.d.ts`,
     ]
     const program = ts.createProgram(rootNames, {
       module: ts.ModuleKind.NodeNext,
