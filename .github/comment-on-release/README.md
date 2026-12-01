@@ -51,10 +51,12 @@ Add this step to your `.github/workflows/release.yml` file after the `changesets
 
 - name: Comment on PRs about release
   if: steps.changesets.outputs.published == 'true'
-  uses: TanStack/config/.github/comment-on-release@main
+  uses: TanStack/config/.github/comment-on-release@<commit-sha> # v1.0.0
   with:
     published-packages: ${{ steps.changesets.outputs.published-packages }}
 ```
+
+Use the commit and version of the latest "Actions vX.Y.Z" [release](https://github.com/TanStack/config/releases).
 
 ## Requirements
 

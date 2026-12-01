@@ -10,5 +10,6 @@
   "updateInternalDependencies": "patch",
   "fixed": [],
   "linked": [],
-  "ignore": []
+  "ignore": [],
+  "privatePackages": { "version": true, "tag": false }
 }

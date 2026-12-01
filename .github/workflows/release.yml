@@ -50,3 +50,14 @@ jobs:
         uses: $/.github/comment-on-release
         with:
           published-packages: ${{ steps.changesets.outputs.published-packages }}
+      - name: Release Actions
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Release the commit on main that set the version. The checkout may
+          # hold a version that Changesets bumped for the version PR.
+          sha="$(git log -1 --format=%H "$GITHUB_SHA" -- .github/package.json)"
+          tag="v$(git show "$sha:.github/package.json" | jq -r .version)"
+          gh release view "$tag" > /dev/null 2>&1 ||
+            gh release create "$tag" --target "$sha" --title "Actions $tag" --notes "Pin the actions as @$sha # $tag" --latest=false
