@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tanstackViteConfig } from '@tanstack/vite-config'
+import ts from 'typescript'
 import { build, mergeConfig } from 'vite'
 import { afterAll, describe, expect, it } from 'vitest'
 import type { Options } from '@tanstack/vite-config'
@@ -62,10 +63,14 @@ describe('check internal declarations build output', () => {
   it('should keep @internal members only in the internal declarations', () => {
     const internal = readDeclarations(`${distDir}/internal`)
     expect(Object.keys(internal)).toEqual([
+      'Head.dev.d.ts',
+      'extended.d.ts',
       'extra.d.ts',
+      'hmr/index.d.ts',
       'index.d.ts',
       'nested/paths.d.ts',
       'self.d.ts',
+      'specifiers.d.ts',
     ])
     expect(internal['index.d.ts']).toContain('_pending: Map<string, Match>;')
     expect(internal['index.d.ts']).toContain('_strictParams')
@@ -92,6 +97,57 @@ describe('check internal declarations build output', () => {
         "from '@tanstack/integration-internal-declarations'",
       )
     }
+  })
+
+  it('should add extensions to dotted and directory specifiers', () => {
+    for (const dir of ['esm', 'cjs', 'internal']) {
+      const extension = dir === 'cjs' ? 'cjs' : 'js'
+      const file = dir === 'cjs' ? 'specifiers.d.cts' : 'specifiers.d.ts'
+      const content = readDeclarations(`${distDir}/${dir}`)[file]
+      expect(content, dir).toContain(`from './Head.dev.${extension}'`)
+      expect(content, dir).toContain(`from './hmr/index.${extension}'`)
+      expect(content, dir).toContain(`import('./Head.dev.${extension}')`)
+      expect(content, dir).toContain(`import('./hmr/index.${extension}')`)
+    }
+  })
+
+  it('should keep `.js` specifiers, as `.cjs` in the CJS set', () => {
+    for (const dir of ['esm', 'cjs', 'internal']) {
+      const extension = dir === 'cjs' ? 'cjs' : 'js'
+      const file = dir === 'cjs' ? 'extended.d.cts' : 'extended.d.ts'
+      expect(readDeclarations(`${distDir}/${dir}`)[file], dir).toBe(
+        [
+          `export { headMode } from './Head.dev.${extension}';`,
+          `export { joinPaths } from './nested/paths.${extension}';`,
+          `export type LazyPaths = typeof import('./nested/paths.${extension}');`,
+          '',
+        ].join('\n'),
+      )
+    }
+  })
+
+  it('should resolve every relative specifier in the declarations', () => {
+    const rootNames = [
+      `${distDir}/esm/specifiers.d.ts`,
+      `${distDir}/cjs/specifiers.d.cts`,
+      `${distDir}/internal/specifiers.d.ts`,
+      `${distDir}/esm/extended.d.ts`,
+      `${distDir}/cjs/extended.d.cts`,
+      `${distDir}/internal/extended.d.ts`,
+    ]
+    const program = ts.createProgram(rootNames, {
+      module: ts.ModuleKind.NodeNext,
+      moduleResolution: ts.ModuleResolutionKind.NodeNext,
+      noEmit: true,
+      skipLibCheck: false,
+      strict: true,
+    })
+    const diagnostics = ts
+      .getPreEmitDiagnostics(program)
+      .map((diagnostic) =>
+        ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'),
+      )
+    expect(diagnostics).toEqual([])
   })
 
   it('should not change the other output when the option is off', async () => {
