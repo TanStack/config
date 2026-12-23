@@ -66,6 +66,10 @@ The build config is opinionated, and was designed to work with our internal libr
 - Ensure your `"include"` field includes `"vite.config.ts"`.
 - Set `"moduleResolution"` to `"bundler"`.
 
+- The build checks your types and writes the declarations with TypeScript 7, which comes with this package. Your own `typescript` can be an older version, but the tsconfig has to work with TypeScript 7:
+  - Options that TypeScript 7 removed, such as `"baseUrl"` and `"moduleResolution": "node"`, fail the build.
+  - `@types/*` packages are no longer included automatically. List the ones you need, e.g. `"types": ["node"]`.
+
 ### vite.config.ts
 
 - Import `mergeConfig` and `tanstackViteConfig`.
@@ -89,6 +93,26 @@ export default mergeConfig(
   }),
 )
 ```
+
+### Vue
+
+TypeScript reads `.vue` files through a content mapper. Install it, together with TypeScript 7.1 or later. If your project uses an older `typescript`, install the newer one under the name `@typescript/native`:
+
+```bash
+pnpm add -D @vue/content-mapper@alpha @typescript/native@npm:typescript@^7.1.2
+```
+
+Then add the mapper to the tsconfig that the build uses:
+
+```json
+{
+  "contentMappers": [
+    { "package": "@vue/content-mapper", "extensions": [".vue"] }
+  ]
+}
+```
+
+The build fails when a `.vue` file has no declarations because the mapper is missing.
 
 ### Internal declarations
 

@@ -11,6 +11,13 @@ const cjsExtensions = ['.cjs', '.cjs.map', '.d.cts']
 
 const files = ['index', 'App.vue', 'components/HelloWorld.vue']
 
+// `@vue/content-mapper` writes a hash that depends on where the project is
+const readOutput = (filePath: string) =>
+  readFileSync(filePath, 'utf8').replace(
+    /(__VLS_ftOf: ')[^']+(?=')/g,
+    '$1<hash>',
+  )
+
 describe('check Vite build output', () => {
   it('should output the same file structure', () => {
     const distFiles = readdirSync(`${rootDir}/dist`, { recursive: true })
@@ -24,7 +31,7 @@ describe('check Vite build output', () => {
       esmExtensions.forEach(async (ext) => {
         const filePath = `${rootDir}/dist/esm/${file}${ext}`
         if (!existsSync(filePath)) return
-        await expect(readFileSync(filePath).toString()).toMatchFileSnapshot(
+        await expect(readOutput(filePath)).toMatchFileSnapshot(
           `${rootDir}/snap/esm/${file}${ext}`,
         )
       })
@@ -36,7 +43,7 @@ describe('check Vite build output', () => {
       cjsExtensions.forEach(async (ext) => {
         const filePath = `${rootDir}/dist/cjs/${file}${ext}`
         if (!existsSync(filePath)) return
-        await expect(readFileSync(filePath).toString()).toMatchFileSnapshot(
+        await expect(readOutput(filePath)).toMatchFileSnapshot(
           `${rootDir}/snap/cjs/${file}${ext}`,
         )
       })

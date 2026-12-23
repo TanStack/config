@@ -1,1 +1,1 @@
-export declare const headMode: "dev";
+export declare const headMode: 'dev';
