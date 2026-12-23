@@ -41,7 +41,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "vite-plugin-dts": "catalog:",
+    "@typescript/native": "catalog:",
     "vite-plugin-externalize-deps": "catalog:",
     "vite-tsconfig-paths": "catalog:"
   },

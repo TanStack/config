@@ -31,8 +31,9 @@
   },
   "devDependencies": {
     "@tanstack/vite-config": "workspace:*",
+    "@typescript/native": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
-    "@vue/language-core": "catalog:",
+    "@vue/content-mapper": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"
   }

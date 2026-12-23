@@ -1,2 +1,2 @@
-import { optionalChaining } from '@tanstack/integration-vanilla';
+import type { optionalChaining } from '@tanstack/integration-vanilla';
 export type OptionalChaining = typeof optionalChaining;
