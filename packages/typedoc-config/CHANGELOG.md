@@ -1,5 +1,11 @@
 # @tanstack/typedoc-config
 
+## 0.3.6
+
+### Patch Changes
+
+- [#446](https://github.com/TanStack/config/pull/446) [`3994662`](https://github.com/TanStack/config/commit/39946626f955244d722a59c82a7954256f0b0aea) - chore(typedoc-config): update 'typedoc-plugin-markdown' to v4.14.1
+
 ## 0.3.5
 
 ### Patch Changes
